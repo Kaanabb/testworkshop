@@ -16,14 +16,7 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-spec:
-  inputs:
-    :
-      type: number
-      value: 3
-    number_inputY:
-      type: number
-      value: 5 
+
 
 spec:
   inputs:
