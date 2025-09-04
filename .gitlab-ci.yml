@@ -5,13 +5,20 @@ stages:
   #- docker
 
 variables:
-  DOCKER_REGISTRY: "localhost:8081"
-  PROJECT_NAME: "demo-app"
+  X: ""
+  Y: ""
+  Z: ""
+  ID: ""
+
+#variables:
+#  DOCKER_REGISTRY: "localhost:8081"
+#  PROJECT_NAME: "demo-app"
 
 calculate:
   stage: calculate
   script:
     - bash scripts/calc.sh "$X" "$Y"
+  when: manual
   artifacts:
     paths:
       - result.txt
@@ -20,6 +27,7 @@ master-job:
   stage: branch-specific
   script:
     - bash scripts/master.sh "$Z"
+  when: manual
   dependencies:
     - calculate
   only:
@@ -29,6 +37,7 @@ develop-job:
   stage: branch-specific
   script:
     - bash scripts/develop.sh "$Z"
+  when: manual
   dependencies:
     - calculate
   only:
