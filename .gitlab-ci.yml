@@ -16,6 +16,16 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
+spec:
+  inputs:
+    number_inputX:
+      type: number
+      value: 3
+    number_inputY:
+      type: number
+      value: 5 
+
+
 stages:          # List of stages for jobs, and their order of execution
   - build
   - test
