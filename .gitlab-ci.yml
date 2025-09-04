@@ -30,11 +30,12 @@ stages:
 math-operations:
   stage: calculate
   script:
+    - apt-get update && apt-get install -y bc
     - echo "Kullanıcıdan gelen X = $number_inputX"
     - echo "Kullanıcıdan gelen Y = $number_inputY"
     - echo "Kullanıcıdan gelen Z = $number_inputZ"
-    - SUM=$(echo "$number_inputX + $number_inputY + $number_inputZ")
-    - PRODUCT=$(echo "$number_inputX * $number_inputY * $number_inputZ")
+    - SUM=$(echo "$number_inputX + $number_inputY + $number_inputZ" | bc -l)
+    - PRODUCT=$(echo "$number_inputX * $number_inputY * $number_inputZ" | bc -l)
     - echo "Toplam = $SUM"
     - echo "Çarpım = $PRODUCT"
 
