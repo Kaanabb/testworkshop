@@ -16,23 +16,10 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-
-
-spec:
-  inputs:
-    number_inputX:
-      type: number
-      description: "Input X"
-      default: 3
-    number_inputY:
-      type: number
-      description: "Input Y"
-      default: 100
-    number_inputZ:
-      type: number
-      description: "Input Z"
-      default: 2
-
+variables:
+  number_inputX: "3"
+  number_inputY: "100"
+  number_inputZ: "2"
 
 stages: 
   - calculate         # List of stages for jobs, and their order of execution
@@ -43,11 +30,11 @@ stages:
 math-operations:
   stage: calculate
   script:
-    - echo "Kullanıcıdan gelen X = $[[ inputs.X ]]"
-    - echo "Kullanıcıdan gelen Y = $[[ inputs.Y ]]"
-    - echo "Kullanıcıdan gelen Z = $[[ inputs.Z ]]"
-    - SUM=$(echo "$[[ inputs.X ]] + $[[ inputs.Y ]] + $[[ inputs.Z ]]" | bc -l)
-    - PRODUCT=$(echo "$[[ inputs.X ]] * $[[ inputs.Y ]] * $[[ inputs.Z ]]" | bc -l)
+    - echo "Kullanıcıdan gelen X = $number_inputX"
+    - echo "Kullanıcıdan gelen Y = $number_inputY"
+    - echo "Kullanıcıdan gelen Z = $number_inputZ"
+    - SUM=$(echo "$number_inputX + $number_inputY + $number_inputZ" | bc -l)
+    - PRODUCT=$(echo "$number_inputX * $number_inputY * $number_inputZ" | bc -l)
     - echo "Toplam = $SUM"
     - echo "Çarpım = $PRODUCT"
 
