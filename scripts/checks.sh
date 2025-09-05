@@ -1,19 +1,27 @@
 #!/bin/bash
+
+if [[ ! -f result.txt ]]; then
+  echo "result.txt bulunamadı."
+  exit 1
+fi
+
 RESULT=$(cat result.txt)
 
+# Fonksiyon: Büyük/küçük kontrol
 check_size() {
-  if [[ "$RESULT" -gt 1000 ]]; then
+  if (( RESULT > 1000 )); then
     echo "Sonuç 1000’den büyük"
   else
     echo "Sonuç 1000’den küçük"
   fi
 }
 
+# Fonksiyon: Pozitif/Negatif kontrol
 check_sign() {
-  if [[ "$RESULT" -ge 0 ]]; then
-    echo -e "\e[32mSonuç Pozitif ($RESULT)\e[0m"
+  if (( RESULT >= 0 )); then
+    echo -e "Sonuç Pozitif (\033[0;32m$RESULT\033[0m)"
   else
-    echo -e "\e[31mSonuç Negatif ($RESULT)\e[0m"
+    echo -e "Sonuç Negatif (\033[0;31m$RESULT\033[0m)"
   fi
 }
 
