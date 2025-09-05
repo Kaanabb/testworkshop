@@ -14,35 +14,38 @@ variables:
 #  DOCKER_REGISTRY: "localhost:8081"
 #  PROJECT_NAME: "demo-app"
 
+# Ortak hesaplama job'u
 calculate:
   stage: calculate
   script:
     - bash scripts/calc.sh "$X" "$Y"
-  when: manual
   artifacts:
     paths:
       - result.txt
 
+# Master branch'e özel job
 master-job:
   stage: branch-specific
   script:
     - bash scripts/master.sh "$Z"
-  when: manual
   dependencies:
     - calculate
   only:
     - master
+  allow_failure: true    # hata verse bile pipeline sonlanmayacak
 
+# Develop branch'e özel job
 develop-job:
   stage: branch-specific
   script:
     - bash scripts/develop.sh "$Z"
-  when: manual
   dependencies:
     - calculate
   only:
     - develop
+  allow_failure: true    # hata verse bile pipeline sonlanmayacak
 
+# Ortak kontrol job'u
 check-result:
   stage: checks
   script:
@@ -50,6 +53,7 @@ check-result:
   dependencies:
     - master-job
     - develop-job
+
 
 #docker-build:
 #  stage: docker
