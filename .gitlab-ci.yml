@@ -1,6 +1,6 @@
 stages:
   - calculate
-  - branch-specific
+  - process
   - checks
   #- docker
 
@@ -25,7 +25,7 @@ calculate:
 
 # Master branch'e özel job
 master-job:
-  stage: branch-specific
+  stage: process
   script:
     - bash scripts/master.sh "$Z"
   dependencies:
@@ -36,7 +36,7 @@ master-job:
 
 # Develop branch'e özel job
 develop-job:
-  stage: branch-specific
+  stage: process
   script:
     - bash scripts/develop.sh "$Z"
   dependencies:
