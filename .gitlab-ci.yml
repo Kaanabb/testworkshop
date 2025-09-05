@@ -23,27 +23,14 @@ calculate:
     paths:
       - result.txt
 
-# Master branch'e özel job
-master-job:
+process-job:
   stage: process
   script:
-    - bash scripts/master.sh "$Z"
+    - if [[ "$CI_COMMIT_BRANCH" == "master" ]]; then bash scripts/master.sh "$Z"; fi
+    - if [[ "$CI_COMMIT_BRANCH" == "develop" ]]; then bash scripts/develop.sh "$Z"; fi
   dependencies:
     - calculate
-  only:
-    - master
-  allow_failure: true    # hata verse bile pipeline sonlanmayacak
-
-# Develop branch'e özel job
-develop-job:
-  stage: process
-  script:
-    - bash scripts/develop.sh "$Z"
-  dependencies:
-    - calculate
-  only:
-    - develop
-  allow_failure: true    # hata verse bile pipeline sonlanmayacak
+  allow_failure: true
 
 # Ortak kontrol job'u
 check-result:
