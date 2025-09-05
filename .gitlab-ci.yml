@@ -38,8 +38,7 @@ check-result:
   script:
     - bash scripts/checks.sh
   dependencies:
-    - master-job
-    - develop-job
+    - calculate
 
 
 #docker-build:
