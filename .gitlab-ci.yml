@@ -44,7 +44,7 @@ check-result:
   script:
     - bash scripts/checks.sh
   dependencies:
-    - process
+    - process-job
 
 
 #docker-build:
