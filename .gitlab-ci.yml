@@ -2,19 +2,13 @@ stages:
   - calculate
   - process
   - checks
-  #- docker
 
 variables:
   X: ""
   Y: ""
   Z: ""
-  ID: ""
 
-#variables:
-#  DOCKER_REGISTRY: "localhost:8081"
-#  PROJECT_NAME: "demo-app"
-
-# Ortak hesaplama job'u
+# 1. Hesaplama Stage (X^Y)
 calculate:
   stage: calculate
   script:
@@ -22,7 +16,9 @@ calculate:
   artifacts:
     paths:
       - result.txt
+    expire_in: 1 hour
 
+# 2. Branch’e Özgü İşlem Stage
 process-job:
   stage: process
   script:
@@ -37,14 +33,20 @@ process-job:
       fi
   dependencies:
     - calculate
-  allow_failure: true
-# Ortak kontrol job'u
-check-result:
+  artifacts:
+    paths:
+      - result.txt
+    expire_in: 1 hour
+  allow_failure: true   # master.sh / develop.sh hata verse bile pipeline devam edecek
+
+# 3. Kontrol Stage
+checks:
   stage: checks
   script:
     - bash scripts/checks.sh
   dependencies:
     - process-job
+
 
 
 #docker-build:
