@@ -23,24 +23,20 @@ calculate:
     paths:
       - result.txt
 
-process-master:
+process-job:
   stage: process
   script:
-    - bash scripts/master.sh "$Z"
+    - echo "Current branch: $CI_COMMIT_BRANCH"
+    - |
+      if [[ "$CI_COMMIT_BRANCH" == "master" ]]; then
+        bash scripts/master.sh "$Z"
+      elif [[ "$CI_COMMIT_BRANCH" == "develop" ]]; then
+        bash scripts/develop.sh "$Z"
+      else
+        echo "Bu branch için özel işlem tanımlı değil."
+      fi
   dependencies:
     - calculate
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "master"'
-  allow_failure: true
-
-process-develop:
-  stage: process
-  script:
-    - bash scripts/develop.sh "$Z"
-  dependencies:
-    - calculate
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
   allow_failure: true
 # Ortak kontrol job'u
 check-result:
