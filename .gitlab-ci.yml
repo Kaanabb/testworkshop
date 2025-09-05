@@ -23,15 +23,25 @@ calculate:
     paths:
       - result.txt
 
-process-job:
+process-master:
   stage: process
   script:
-    - if [[ "$CI_COMMIT_BRANCH" == "master" ]]; then bash scripts/master.sh "$Z"; fi
-    - if [[ "$CI_COMMIT_BRANCH" == "develop" ]]; then bash scripts/develop.sh "$Z"; fi
+    - bash scripts/master.sh "$Z"
   dependencies:
     - calculate
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
   allow_failure: true
 
+process-develop:
+  stage: process
+  script:
+    - bash scripts/develop.sh "$Z"
+  dependencies:
+    - calculate
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  allow_failure: true
 # Ortak kontrol job'u
 check-result:
   stage: checks
