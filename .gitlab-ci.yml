@@ -40,10 +40,24 @@ process-job:
   allow_failure: true   # master.sh / develop.sh hata verse bile pipeline devam edecek
 
 # 3. Kontrol Stage
-checks:
+#checks:
+#  stage: checks
+#  script:
+#    - bash scripts/checks.sh
+#  dependencies:
+#    - process-job
+
+check-size:
   stage: checks
   script:
-    - bash scripts/checks.sh
+    - bash scripts/checks_size.sh
+  dependencies:
+    - process-job
+
+check-sign:
+  stage: checks
+  script:
+    - bash scripts/checks_sign.sh
   dependencies:
     - process-job
 
