@@ -16,7 +16,7 @@ variables:
 test-job:
   stage: test
   tags:
-    - test-runner   # az önce runner register ederken verdiğin tag
+    - local  # az önce runner register ederken verdiğin tag
   script:
     - echo "Pipeline local runner üzerinde çalışıyor!"
     - uname -a
@@ -25,6 +25,8 @@ test-job:
 # 1. Hesaplama Stage
 calculate:
   stage: calculate
+  tags:
+    - local 
   script:
     - bash scripts/calc.sh "$X" "$Y"
   artifacts:
@@ -35,6 +37,8 @@ calculate:
 # 2. Process Stage
 process-job:
   stage: process
+  tags:
+    - local 
   script:
     - 'echo "Current branch: $CI_COMMIT_BRANCH"'
     - |
@@ -56,6 +60,8 @@ process-job:
 # 3. Checks Stage (paralel joblar)
 check-size:
   stage: checks
+  tags:
+    - local 
   script:
     - bash scripts/checks_size.sh
   dependencies:
@@ -63,6 +69,8 @@ check-size:
 
 check-sign:
   stage: checks
+  tags:
+    - local 
   script:
     - bash scripts/checks_sign.sh
   dependencies:
@@ -71,6 +79,8 @@ check-sign:
 # 4. Docker Stage
 docker-deploy:
   stage: docker
+  tags:
+    - local 
   script:
     - bash scripts/docker_deploy.sh "$ID"
   dependencies:
