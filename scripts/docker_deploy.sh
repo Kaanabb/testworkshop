@@ -42,6 +42,7 @@ case "$ID" in
     ;;
 esac
 
+docker ps
 # Docker build, push ve run
 echo "Docker image hazırlanıyor: $IMAGE_NAME"
 cd "$PROJECT_DIR" || exit 1
