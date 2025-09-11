@@ -82,7 +82,7 @@ docker-deploy:
   tags:
     - local 
   before_script:
-  - echo "$DOCKER_PASS" | docker login -username "$DOCKER_USER" --password-stdin
+  - echo "$DOCKER_PASS" | docker login --username "$DOCKER_USER" --password-stdin
   script:
     - bash scripts/docker_deploy.sh "$ID"
   dependencies:
