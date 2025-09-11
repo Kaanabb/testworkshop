@@ -10,7 +10,7 @@ variables:
   Y: ""
   Z: ""
   ID: ""                       # dışarıdan verilecek parametre
-  REGISTRY: "nexus.example.com:5000"
+  #REGISTRY: "nexus.example.com:5000"
   IMAGE_TAG: "latest"
 
 test-job:
