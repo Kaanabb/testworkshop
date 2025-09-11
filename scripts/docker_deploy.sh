@@ -95,12 +95,12 @@ cd "$WORKDIR" || exit 1
 IMAGE_NAME="project_$ID"
 echo "Docker image build ediliyor: $IMAGE_NAME"
 
-docker build -t "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG" .
+docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
 #docker push "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
 
 # Container çalıştır
 echo "Container başlatılıyor..."
-docker run -d --name "$IMAGE_NAME" "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
+docker run -d --name "$IMAGE_NAME" "$IMAGE_NAME:$IMAGE_TAG"
 
 # Son durumda çalışan containerları göster
 docker ps --filter "name=$IMAGE_NAME"
