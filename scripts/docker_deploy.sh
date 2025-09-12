@@ -105,8 +105,9 @@ esac
 # docker ps --filter "name=$IMAGE_NAME"
 
 git clone "$REPO_URL"
-
-cd getting-started-app
+pwd
+cd /getting-started-app
+pwd
 docker build -t getting-started .
 docker run -d -p 127.0.0.1:3000:3000 getting-started
 docker ps
