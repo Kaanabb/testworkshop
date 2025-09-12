@@ -75,7 +75,7 @@ case "$ID" in
     REPO_URL="https://github.com/docker/getting-started-app.git"
     ;;
   5)
-    REPO_URL="https://gitlab.com/keeneproject/example-projects/hello-world-docker.git"
+    REPO_URL="https://gitlab.com/kaanabb/getting-started-app.git
     ;;
   *)
     echo "Geçersiz ID: $ID"
