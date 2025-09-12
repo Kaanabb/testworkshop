@@ -82,7 +82,8 @@ docker-deploy:
   tags:
     - local 
   before_script:
-  - docker login --username kaanabb --password-stdin dckr_pat_tQon50rkWAfywlaPgzZFqAPNovA
+  - docker login --username "$DOCKER_USER" --password-stdin "$DOCKER_PASS"
+
   script:
     - bash scripts/docker_deploy.sh "$ID"
   dependencies:
