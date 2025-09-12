@@ -72,7 +72,7 @@ case "$ID" in
     REPO_URL="https://gitlab.com/mygroup/project3.git"
     ;;
   4)
-    REPO_URL="https://gitlab.com/mygroup/project4.git"
+    REPO_URL="https://github.com/docker/getting-started-app.git"
     ;;
   5)
     REPO_URL="https://gitlab.com/keeneproject/example-projects/hello-world-docker.git"
@@ -83,20 +83,17 @@ case "$ID" in
     ;;
 esac
 
-WORKDIR="repo_$ID"
-rm -rf "$WORKDIR"
-
-
+# WORKDIR="repo_$ID"
+# rm -rf "$WORKDIR"
 
 # echo "[$ID] numaralı projeyi klonluyorum: $REPO_URL"
 # git clone "$REPO_URL" "$WORKDIR"
-git clone "$REPO_URL" 
 # cd "$WORKDIR" || exit 1
 
 # # Docker image oluşturuluyor
 # IMAGE_NAME="project_$ID"
 # echo "Docker image build ediliyor: $IMAGE_NAME"
-cd hello-world-docker
+
 # docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
 # #docker push "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
 
@@ -107,9 +104,11 @@ cd hello-world-docker
 # # Son durumda çalışan containerları göster
 # docker ps --filter "name=$IMAGE_NAME"
 
-docker build -t helloworld-app . 
+git clone "$REPO_URL"
 
-docker run --rm helloworld-app:latest
-
+cd getting-started-app
+docker build -t getting-started .
+docker run -d -p 127.0.0.1:3000:3000 getting-started
+docker ps
 
 
