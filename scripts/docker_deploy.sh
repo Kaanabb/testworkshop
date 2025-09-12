@@ -75,7 +75,7 @@ case "$ID" in
     REPO_URL="https://gitlab.com/mygroup/project4.git"
     ;;
   5)
-    REPO_URL="https://gitlab.com/mygroup/project5.git"
+    REPO_URL="https://gitlab.com/keeneproject/example-projects/hello-world-docker.git"
     ;;
   *)
     echo "Geçersiz ID: $ID"
@@ -86,23 +86,30 @@ esac
 WORKDIR="repo_$ID"
 rm -rf "$WORKDIR"
 
-echo "[$ID] numaralı projeyi klonluyorum: $REPO_URL"
-git clone "$REPO_URL" "$WORKDIR"
 
-cd "$WORKDIR" || exit 1
 
-# Docker image oluşturuluyor
-IMAGE_NAME="project_$ID"
-echo "Docker image build ediliyor: $IMAGE_NAME"
+# echo "[$ID] numaralı projeyi klonluyorum: $REPO_URL"
+# git clone "$REPO_URL" "$WORKDIR"
+git clone "$REPO_URL" 
+# cd "$WORKDIR" || exit 1
 
-docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
-#docker push "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
+# # Docker image oluşturuluyor
+# IMAGE_NAME="project_$ID"
+# echo "Docker image build ediliyor: $IMAGE_NAME"
+cd hello-world-docker
+# docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
+# #docker push "$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
 
-# Container çalıştır
-echo "Container başlatılıyor..."
-docker run -d --name "$IMAGE_NAME" "$IMAGE_NAME:$IMAGE_TAG"
+# # Container çalıştır
+# echo "Container başlatılıyor..."
+# docker run -d --name "$IMAGE_NAME" "$IMAGE_NAME:$IMAGE_TAG"
 
-# Son durumda çalışan containerları göster
-docker ps --filter "name=$IMAGE_NAME"
+# # Son durumda çalışan containerları göster
+# docker ps --filter "name=$IMAGE_NAME"
+
+docker build -t helloworld-app . 
+
+docker run --rm helloworld-app:latest
+
 
 
