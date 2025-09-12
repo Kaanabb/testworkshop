@@ -106,7 +106,7 @@ esac
 
 git clone "$REPO_URL"
 pwd
-cd /getting-started-app
+cd /root/builds/EMJ8YRUNT/0/kaanabb/testworkshop/getting-started-app
 pwd
 docker build -t getting-started .
 docker run -d -p 127.0.0.1:3000:3000 getting-started
