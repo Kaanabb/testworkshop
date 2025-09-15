@@ -65,8 +65,8 @@ case "$ID" in
   74356636)
     REPO_URL="https://gitlab.com/kaanabb/knative-vertx-app.git"
     ;;
-  2)
-    REPO_URL="https://gitlab.com/mygroup/project2.git"
+  74442938)
+    REPO_URL="https://gitlab.com/kaanabb/random-generate.git"
     ;;
   3)
     REPO_URL="https://gitlab.com/mygroup/project3.git"
@@ -104,13 +104,15 @@ esac
 # # Son durumda çalışan containerları göster
 # docker ps --filter "name=$IMAGE_NAME"
 
+IMAGE_NAME="project_$ID"
+
 git clone "$REPO_URL"
 pwd
-cd /root/builds/EMJ8YRUNT/0/kaanabb/testworkshop/knative-vertx-app
+cd /root/builds/EMJ8YRUNT/0/kaanabb/testworkshop/random-generate
 pwd
-docker build -t getting-started .
+docker build -t "$IMAGE_NAME:latest" .
 #docker run -d -p 127.0.0.1:3000:3000 getting-started
-docker run -d getting-started
+docker run -d --name test "$IMAGE_NAME:latest"
 docker ps
 
 
