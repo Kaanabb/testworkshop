@@ -119,7 +119,7 @@ docker build \
       --build-arg https_proxy=$HTTPS_PROXY \
       -t "$IMAGE_NAME:latest" .
 #docker run -d -p 127.0.0.1:3000:3000 getting-started
-docker run -d --name "test$IMAGE_NAME_$ID" "$IMAGE_NAME:latest"
+docker run -d --name "test$IMAGE_NAME" "$IMAGE_NAME:latest"
 docker ps
 
 
