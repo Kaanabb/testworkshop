@@ -114,9 +114,12 @@ git clone "$REPO_URL" "$WORKDIR"
 cd "$WORKDIR" || exit 1
 echo "Şu anki dizin: $(pwd)"
 
-docker build -t "$IMAGE_NAME:latest" .
+docker build \
+      --build-arg http_proxy=$HTTP_PROXY \
+      --build-arg https_proxy=$HTTPS_PROXY \
+      -t "$IMAGE_NAME:latest" .
 #docker run -d -p 127.0.0.1:3000:3000 getting-started
-docker run -d --name test "$IMAGE_NAME:latest"
+docker run -d --name "test$IMAGE_NAME_""$ID" "$IMAGE_NAME:latest"
 docker ps
 
 
