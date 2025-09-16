@@ -4,13 +4,50 @@
 
 ## Ön kurulum Adımları
 
-### 1- VirtualBox Ubuntu 20.04 Kurulumu
+### 1- VirtualBox Ubuntu Server 20.04 Kurulumu
+İlk olarak VirtualBox üzerinde Ubuntu kurulumu yapmak için gerekli olan ISO dosyası indirilir.
+- [ ] [Ubuntu Server 20.04](https://releases.ubuntu.com/focal/) 
 
 
 ### 2-Network ve Proxy Ayarları
 
 
+### 2.1-Proxy Ayarları
+Host makinasında bulunan /etc dosyasının altındaki environment dosyasında aşağıdaki gibi değiştirilmelidir.
+```
+root@testwork:/etc# cat environment 
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+HTTP_PROXY="http://10.0.2.2:3128/"
+HTTPS_PROXY="http://10.0.2.2:3128/"
+FTP_PROXY="http://10.0.2.2:3128/"
+NO_PROXY="localhost,127.0.0.1"
+
+```
+
+
+Host makinasında bulunan /etc/docker dosyasının altındaki daemon.json dosyası içine DNS ayarları 
+eklenmelidir.
+```
+root@testwork:/etc/docker# cat daemon.json 
+{
+  "dns": ["8.8.8.8", "1.1.1.1"]
+}
+
+```
+
+
+
+
+
 ### 3-Gitlab Runner kurulumu
+
+
+İlk olarak Gitlab-Runner kurulumu için gerekli olan repo aşağıdaki şekilde eklenir. 
+
+```
+curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
+
+```
 
 ## Uygulamanın Çalıştırılması
 
