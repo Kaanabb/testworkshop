@@ -2,7 +2,19 @@
 
 
 
-## Getting started
+## Ön kurulum Adımları
+
+### 1- VirtualBox Ubuntu 20.04 Kurulumu
+
+
+### 2-Network ve Proxy Ayarları
+
+
+### 3-Gitlab Runner kurulumu
+
+## Uygulamanın Çalıştırılması
+
+-----------------------------------------
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
