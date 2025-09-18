@@ -1,30 +1,44 @@
 stages:
+  - test
   - calculate
   - process
   - checks
-  #- docker
+  - docker
 
 variables:
   X: ""
   Y: ""
   Z: ""
-  ID: ""
+  ID: ""                       # dışarıdan verilecek parametre
+  #REGISTRY: "nexus.example.com:5000"
+  IMAGE_TAG: "latest"
 
-#variables:
-#  DOCKER_REGISTRY: "localhost:8081"
-#  PROJECT_NAME: "demo-app"
+test-job:
+  stage: test
+  tags:
+    - local  # az önce runner register ederken verdiğin tag
+  script:
+    - echo "Pipeline local runner üzerinde çalışıyor!"
+    - uname -a
 
-# Ortak hesaplama job'u
+
+# 1. Hesaplama Stage
 calculate:
   stage: calculate
+  tags:
+    - local 
   script:
     - bash scripts/calc.sh "$X" "$Y"
   artifacts:
     paths:
       - result.txt
+    expire_in: 1 hour
 
+# 2. Process Stage
 process-job:
   stage: process
+  tags:
+    - local 
   script:
     - 'echo "Current branch: $CI_COMMIT_BRANCH"'
     - |
@@ -37,19 +51,41 @@ process-job:
       fi
   dependencies:
     - calculate
+  artifacts:
+    paths:
+      - result.txt
+    expire_in: 1 hour
   allow_failure: true
-# Ortak kontrol job'u
-check-result:
+
+# 3. Checks Stage (paralel joblar)
+check-size:
   stage: checks
+  tags:
+    - local 
   script:
-    - bash scripts/checks.sh
+    - bash scripts/checks_size.sh
   dependencies:
-    - calculate
+    - process-job
 
+check-sign:
+  stage: checks
+  tags:
+    - local 
+  script:
+    - bash scripts/checks_sign.sh
+  dependencies:
+    - process-job
 
-#docker-build:
-#  stage: docker
-#  script:
-#    - bash scripts/docker-build.sh "$ID"
-#  dependencies:
-#    - check-result
+# 4. Docker Stage
+docker-deploy:
+  stage: docker
+  tags:
+    - local 
+  # before_script:
+  # - docker login --username "$DOCKER_USER" --password-stdin "$DOCKER_PASS"
+
+  script:
+    - bash scripts/docker_deploy.sh "$ID"
+  dependencies:
+    - check-sign
+
