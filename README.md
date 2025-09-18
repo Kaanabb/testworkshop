@@ -8,6 +8,8 @@
 İlk olarak VirtualBox üzerinde Ubuntu kurulumu yapmak için gerekli olan ISO dosyası indirilir.
 - [ ] [Ubuntu Server 20.04](https://releases.ubuntu.com/focal/) 
 
+Daha sonra bu ISO dosyası ile 
+
 
 ### 2-Network ve Proxy Ayarları
 
@@ -23,7 +25,14 @@ FTP_PROXY="http://10.0.2.2:3128/"
 NO_PROXY="localhost,127.0.0.1"
 
 ```
+Host makinasında bulunan /etc/apt/apt.conf.d dosyası altında 95proxies isimli dosya oluşturulmalı
+ve içerisi aşağıdaki gibi düzenlenmelidir.Bu sayede Bridge Network ile bağlı VM proxy kullanarak 
+apt komutlarını kullanabilir.
+```
+Acquire::http::Proxy "http://192.168.56.1:3128";
+Acquire::https::Proxy "http://192.168.56.1:3128";
 
+```
 
 Host makinasında bulunan /etc/docker dosyasının altındaki daemon.json dosyası içine DNS ayarları 
 eklenmelidir.
@@ -35,11 +44,12 @@ root@testwork:/etc/docker# cat daemon.json
 
 ```
 
+### 3-Gitlab kurulumu
 
 
 
 
-### 3-Gitlab Runner kurulumu
+### 4-Gitlab Runner kurulumu
 
 
 İlk olarak Gitlab-Runner kurulumu için gerekli olan repo aşağıdaki şekilde eklenir. 
